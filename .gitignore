@@ -1,0 +1,36 @@
+@"
+# Python virtual environments
+.venv/
+venv/
+env/
+emotion_env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# CUDA / temporary installs
+tmp_cusparselt/
+
+# VS Code
+.vscode/
+
+# OS files
+Thumbs.db
+desktop.ini
+
+# Large model/checkpoint files
+*.pt
+*.pth
+*.onnx
+*.h5
+*.pkl
+
+# Compressed/archive files
+*.zip
+*.tar
+*.gz
+*.7z
+"@ | Set-Content .gitignore

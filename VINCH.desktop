@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=VINCH
+Comment=Start VINCH audio pipeline and UI
+Exec=/home/vinch/jetson_audio_pipeline/start_vinch.sh
+Icon=audio-headphones
+Terminal=true
+Categories=Audio;

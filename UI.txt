@@ -1,0 +1,149 @@
+# UI for Jetson
+
+import tkinter as tk
+import ttkbootstrap as ttk
+
+mic_is_on = True
+def mic_toggle():
+    global mic_is_on
+    if mic_is_on:
+        # Here should enable mic
+        Mic_Mute_button.config(image = Mic_Ima_on)
+        mic_is_on = False
+    else:
+        # Here should disable mic
+        Mic_Mute_button.config(image = Mic_Ima)
+        mic_is_on = True
+
+head_is_on = True
+def head_toggle():
+    global head_is_on
+    if head_is_on:
+        # Here should unmute headphones
+        Audio_Mute_button.config(image = Headphone_Ima_on)
+        head_is_on = False
+    else:
+        # Here should mute headphones
+        Audio_Mute_button.config(image = Headphone_Ima)
+        head_is_on = True
+
+sup_is_on = True
+def sup_toggle():
+    global sup_is_on
+    if sup_is_on:
+        # toggle listener function
+        # Here should enable suppression
+        Sup_button.config(image = Sup_Ima_on)
+        sup_is_on = False
+    else:
+        # Here should disable suppression
+        Sup_button.config(image = Sup_Ima)
+        sup_is_on = True
+
+# Window
+window = ttk.Window(themename = 'cyborg')
+window.title('Voice Isolation') # Name of the window
+window.geometry('10000x10000') # Size of the window
+
+# For automatic full screen
+# window.attributes('-fullscreen', True)
+
+title_label = ttk.Label(window, text = 'Isolation Control',font = ('Calibri', 20, 'bold'))
+title_label.pack(pady = 5)
+
+# Image of Icons
+Sup_label = ttk.Label(window, text = 'Suppression',font = ('Calibri', 20, 'bold'))
+MIC_label = ttk.Label(window, text = 'Microphone',font = ('Calibri', 20, 'bold'))
+HEAD_label = ttk.Label(window, text = 'Headphone',font = ('Calibri', 20, 'bold'))
+
+
+# Sets Images #
+
+# Toggle OFF Image #
+Mic_Ima = tk.PhotoImage(file = 'MIC.png')
+Sup_Ima = tk.PhotoImage(file = 'SOUND.png')
+Headphone_Ima = tk.PhotoImage(file ='HEAD.png')
+
+# Toggle ON Images #
+Mic_Ima_on = tk.PhotoImage(file = 'O_MIC.png')
+Sup_Ima_on = tk.PhotoImage(file = 'O_SOUND.png')
+Headphone_Ima_on = tk.PhotoImage(file ='O_HEAD.png')
+
+# 3 Button Inputs #
+input_frame = tk.Frame(master = window)
+
+# Sets(Declare) buttons
+Mic_Mute_button = ttk.Button(master = input_frame,
+                             image = Mic_Ima,
+                             bootstyle = "link",
+                             command = mic_toggle,
+                             takefocus = False
+                             )
+
+Sup_button = ttk.Button(master = input_frame,
+                        image = Sup_Ima,
+                        bootstyle = "link",
+                        command = sup_toggle,
+                        takefocus = False
+                        )
+
+Audio_Mute_button = ttk.Button(master = input_frame,
+                               image = Headphone_Ima,
+                               bootstyle = "link",
+                               command = head_toggle,
+                               takefocus = False
+                               )
+
+
+Sup_button.pack(side = 'left', padx = 70)
+Audio_Mute_button.pack(side = 'right', padx = 70)
+Mic_Mute_button.pack()
+input_frame.pack(pady = 100)
+
+
+
+# Placement Labels of Icons
+Sup_label.place(x = 1050,y = 600)
+MIC_label.place(x = 1555,y = 600)
+HEAD_label.place(x = 2070,y = 600)
+
+
+# Int-Variables for R&L MIC and Headphone volume. Also set system volume
+r_mic_int = tk.IntVar(value = 0)
+l_mic_int = tk.IntVar(value = 0)
+head_int = tk.IntVar(value = 0)
+
+# % label string from int
+L_MIC_label = ttk.Label(window, textvariable = l_mic_int)
+R_MIC_label = ttk.Label(window, textvariable = r_mic_int)
+P_HEAD_label = ttk.Label(window, textvariable = head_int)
+
+# Labels of Sliders
+L_MIC_label_t = ttk.Label(window, text = 'Left Microphone Volume', font = ('Calibri', 20, 'bold'))
+R_MIC_label_t = ttk.Label(window, text = 'Right Microphone Volume', font = ('Calibri', 20, 'bold'))
+S_HEAD_label_t = ttk.Label(window, text = 'Headphone Volume', font = ('Calibri', 20, 'bold'))
+
+# 3 Sliders
+L_MIC_scale = ttk.Scale(window,length = 700, from_ = 0, to = 25, variable = l_mic_int)
+R_MIC_scale = ttk.Scale(window,length = 700, from_ = 0, to = 25, variable = r_mic_int)
+HEAD_scale = ttk.Scale(window,length = 700, from_ = 0, to = 100, variable = head_int)
+
+# Size of slider
+L_MIC_scale.pack(pady = 35)
+R_MIC_scale.pack(pady = 35)
+HEAD_scale.pack(pady = 35)
+
+# Placement Labels of Sliders
+L_MIC_label_t.place(x = 660,y = 730)  # 'Left Microphone Volume'
+R_MIC_label_t.place(x = 620,y = 830) #  'Right Microphone Volume'
+S_HEAD_label_t.place(x = 795, y = 930) # 'Headphone Volume'
+
+# Label of %
+L_MIC_label.place(x = 2090, y = 750)
+R_MIC_label.place(x = 2090, y = 855)
+P_HEAD_label.place(x = 2090, y = 960)
+
+# Run
+window.mainloop()
+
+
